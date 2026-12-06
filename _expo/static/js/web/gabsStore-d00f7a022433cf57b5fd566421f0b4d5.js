@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"storeBillingSupported",{enumerable:!0,get:function(){return n}}),e.packPrices=async function(n){return[]},e.buyPack=async function(n){throw new Error('the website buys GABS on the wallet page')},e.resumePending=async function(){return 0};const n=!1},3077,[]);
