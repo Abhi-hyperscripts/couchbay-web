@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <!-- Phones and tablets never zoom the app, like the native apps (2026-12-03 founder: "on pwa i can zoom in the entire
+         app. this is wrong"). iPhone/iPad: maximum-scale=1 also stops Safari zooming into a tapped text box (2026-11-30),
+         and Safari's pinch is cancelled since it ignores user-scalable. Android: user-scalable=no. touch-action turns
+         double-tap zoom off. Laptops keep the browser's zoom. test:ios-no-autozoom -->
+    <script>/* ios-no-autozoom */ (function () { var n = navigator, d = document, m = d.querySelector('meta[name="viewport"]');
+      var apple = /iPhone|iPad|iPod/.test(n.userAgent) || (n.platform === "MacIntel" && n.maxTouchPoints > 1);
+      if (!apple && !/Android|Mobi/.test(n.userAgent)) return;
+      if (m) m.setAttribute("content", m.content + ", maximum-scale=1, user-scalable=no");
+      if (d.documentElement) d.documentElement.style.touchAction = "pan-x pan-y";
+      d.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false }); })();</script>
+    <!-- The text follows the phone's font size, as the apps' text does (2026-11-30: beside the native app the web app looked
+         "zoomed in" on a phone set to small text). Chrome 146+ gives the scale; root texts and text boxes (dir="auto")
+         are zoomed by it, pictures and icons are not. Other browsers: 1. test:os-text-scale -->
+    <style>[dir="auto"] { zoom: env(preferred-text-scale, 1); }</style>
+    <!-- The installable web app (PWA): manifest, icons and the colours the phone uses for its frame -->
+    <!-- What a shared link shows (test:share-card); the picture comes from packages/theme/brand/make-share-card.mjs -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#080808" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <!-- iPhone and iPad: Add to Home Screen opens it full screen, with this icon and name -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="CupCouch" />
+    <!-- startup pictures (make-brand-assets.py) -->
+    <link rel="apple-touch-startup-image" href="/splash/iphone-440x956@3x-portrait.png" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-440x956@3x-landscape.png" media="screen and (device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-430x932@3x-portrait.png" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-430x932@3x-landscape.png" media="screen and (device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-428x926@3x-portrait.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-428x926@3x-landscape.png" media="screen and (device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-414x896@3x-portrait.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-414x896@3x-landscape.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-414x896@2x-portrait.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-414x896@2x-landscape.png" media="screen and (device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-414x736@3x-portrait.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-414x736@3x-landscape.png" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-402x874@3x-portrait.png" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-402x874@3x-landscape.png" media="screen and (device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-393x852@3x-portrait.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-393x852@3x-landscape.png" media="screen and (device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-390x844@3x-portrait.png" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-390x844@3x-landscape.png" media="screen and (device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-375x812@3x-portrait.png" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-375x812@3x-landscape.png" media="screen and (device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-375x667@2x-portrait.png" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-375x667@2x-landscape.png" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-320x568@2x-portrait.png" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" />
+    <link rel="apple-touch-startup-image" href="/splash/iphone-320x568@2x-landscape.png" media="screen and (device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" />
+    <!-- /startup pictures -->
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+        /* the page colour from the first frame, so an installed app never flashes white */
+        background-color: #080808;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/favicon.ico"/>    <title>VIDEO SONG Sorry Sorry #PAWAN SINGH #KAJAL RAGHWANI Bhojpuri Song Worldwide Records… | CupCouch</title>
+    <meta name="description" content="A video by Musical Couch on CupCouch." />
+    <meta name="cc:page-title" content="VIDEO SONG Sorry Sorry #PAWAN SINGH #KAJAL RAGHWANI Bhojpuri Song Worldwide Records…" />
+    <link rel="canonical" href="https://cupcouch.com/tube/5ed52c6f-94cc-4e99-99b0-3918f432db9c" />
+    <meta property="og:type" content="video.other" />
+    <meta property="og:site_name" content="CupCouch" />
+    <meta property="og:title" content="VIDEO SONG Sorry Sorry #PAWAN SINGH #KAJAL RAGHWANI Bhojpuri Song Worldwide Records… | CupCouch" />
+    <meta property="og:description" content="A video by Musical Couch on CupCouch." />
+    <meta property="og:url" content="https://cupcouch.com/tube/5ed52c6f-94cc-4e99-99b0-3918f432db9c" />
+    <meta property="og:image" content="https://api.cupcouch.com/svc/content/api/tube/thumb/d379920381a94426833333074badbdad/5ed52c6f94cc4e9999b03918f432db9c?v=8df42fb6d55d5fa-1e2079f7" />
+    <meta name="twitter:image" content="https://api.cupcouch.com/svc/content/api/tube/thumb/d379920381a94426833333074badbdad/5ed52c6f94cc4e9999b03918f432db9c?v=8df42fb6d55d5fa-1e2079f7" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VIDEO SONG Sorry Sorry #PAWAN SINGH #KAJAL RAGHWANI Bhojpuri Song Worldwide Records… | CupCouch" />
+    <meta name="twitter:description" content="A video by Musical Couch on CupCouch." />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"VIDEO SONG Sorry Sorry #PAWAN SINGH #KAJAL RAGHWANI Bhojpuri Song Worldwide Records Bhojpuri (1080p, h264)","url":"https://cupcouch.com/tube/5ed52c6f-94cc-4e99-99b0-3918f432db9c","description":"A video by Musical Couch on CupCouch.","thumbnailUrl":"https://api.cupcouch.com/svc/content/api/tube/thumb/d379920381a94426833333074badbdad/5ed52c6f94cc4e9999b03918f432db9c?v=8df42fb6d55d5fa-1e2079f7","uploadDate":"2026-11-15T09:32:54.850396Z","duration":"PT2M30S","interactionStatistic":{"@type":"InteractionCounter","interactionType":{"@type":"WatchAction"},"userInteractionCount":4},"author":{"@type":"Person","name":"Musical Couch","url":"https://cupcouch.com/c/abhishekanand"}}</script>
+  </head>
+
+  <body>
+    <noscript><h1>VIDEO SONG Sorry Sorry #PAWAN SINGH #KAJAL RAGHWANI Bhojpuri Song Worldwide Records…</h1><p>A video by Musical Couch on CupCouch.</p></noscript>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript>
+      You need to enable JavaScript to run this app.
+    </noscript>
+    <!-- The root element for your Expo app. Until the app draws, it holds the loading screen (2026-12-10: on weak 4G the
+         page stayed black for 14 s and a tester thought it was broken). React replaces everything inside #root on its
+         first render, so the loading screen goes by itself. test:boot-screen -->
+    <div id="root"><div id="boot" role="status" aria-live="polite">
+      <img src="/icon-192.png" width="72" height="72" alt="" />
+      <b>CupCouch</b>
+      <i aria-hidden="true"><s></s></i>
+      <p id="boot-slow" hidden>Slow connection. Still loading…<br /><span lang="hi">धीमा इंटरनेट। लोड हो रहा है…</span></p>
+      <button id="boot-again" type="button" hidden onclick="location.reload()">Try again · फिर से</button>
+    </div></div>
+    <style>
+      #boot { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+        background: #080808; color: #f4efe6; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center; padding: 24px }
+      #boot img { border-radius: 18px }
+      #boot b { font-size: 22px; letter-spacing: .02em }
+      #boot i { display: block; width: 160px; height: 3px; border-radius: 3px; background: #2a2626; overflow: hidden }
+      #boot s { display: block; width: 40%; height: 100%; background: #e50914; border-radius: 3px; animation: boot-run 1.1s ease-in-out infinite }
+      @keyframes boot-run { from { transform: translateX(-100%) } to { transform: translateX(250%) } }
+      @media (prefers-reduced-motion: reduce) { #boot s { animation: none; width: 100% } }
+      #boot p { margin: 0; color: #b9b2a8; font-size: 14px }
+      #boot button { font: inherit; color: #fff; background: #e50914; border: 0; border-radius: 6px; padding: 10px 18px; cursor: pointer }
+    </style>
+    <script>/* boot-screen */ (function () {
+      function show(id) { var e = document.getElementById(id); if (e) e.hidden = false; }
+      setTimeout(function () { show('boot-slow'); }, 8000);
+      setTimeout(function () { show('boot-again'); }, 45000);
+    })();</script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" defer></script><script src="/_expo/static/js/web/__common-af6535fb9d9507a6f6cd263ef48594ba.js" defer></script><script src="/_expo/static/js/web/entry-dd5d52dda48e9c5be757487529278b57.js" defer></script>
+</body>
+</html>
